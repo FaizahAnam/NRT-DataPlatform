@@ -1,0 +1,19 @@
+name: example_pipeline
+description: Example NRT pipeline definition
+
+steps:
+  - id: ingest
+    type: source
+    connector: example_source
+
+  - id: transform
+    type: processing
+    handler: nrt.processing.transform.transform_records
+
+  - id: quality
+    type: quality
+    rules: not_null
+
+  - id: load
+    type: sink
+    connector: example_sink

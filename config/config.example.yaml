@@ -1,0 +1,22 @@
+environment: dev
+
+pipeline:
+  name: example_pipeline
+  batch_size: 1000
+  checkpoint_interval_seconds: 60
+
+sources:
+  - name: example_source
+    type: file
+    path: data/input/
+
+sinks:
+  - name: example_sink
+    type: file
+    path: data/output/
+
+quality:
+  enabled: true
+  rules:
+    - name: not_null
+      column: id
